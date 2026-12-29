@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For my love, from Mossy</title>
+<meta name="claude:search" content="A multi-page romantic site from a boyfriend named Mossy for his girlfriend. Pages: home, a heart button with sweet dares and love questions, a romantic emoji memory game, reasons Mossy loves her, and a love letter. Rose and wine colors with floating hearts. Similar to a love coupon or couples game site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff0f3; --ink:#4a0f26; --rose:#e23e69; --rose2:#ff7a9c; --gold:#c98a1b; --card:#ffffff; --line:#f3b4c4;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2a0a1a; --ink:#ffe6ec; --rose:#ff5b86; --rose2:#ff8fab; --gold:#f4c46b; --card:#3d1228; --line:#6b2a47; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#2a0a1a; --ink:#ffe6ec; --rose:#ff5b86; --rose2:#ff8fab; --gold:#f4c46b; --card:#3d1228; --line:#6b2a47; color-scheme:dark;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:620px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1}
+h1,h2,.task,.kind,button,nav a,.letter{font-family:"Playfair Display",Georgia,serif}
+.strip{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:6px 0;margin:0 -20px 14px;color:var(--rose);font:italic 600 1.05rem "Playfair Display",Georgia,serif}
+.strip span{display:inline-block;padding-left:100%;animation:slide 26s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--rose);font-style:italic;font-weight:600;padding:7px 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+nav a[aria-current="page"]{background:var(--rose);color:#fff;box-shadow:none}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.page{display:none}
+.page.on{display:block}
+h1{font-size:clamp(2.3rem,9vw,3.5rem);line-height:1.08;margin:6px 0 12px;font-weight:700;font-style:italic}
+h2{font-size:1.9rem;margin:6px 0 6px;font-style:italic}
+.sub{margin:0 0 24px;max-width:38ch}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;min-height:240px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(226,62,105,.15)}
+.kind{align-self:flex-start;color:var(--gold);font-style:italic;font-weight:600;font-size:1.1rem;border-bottom:1.5px solid var(--gold)}
+.task{font-size:1.45rem;line-height:1.35;margin:0;flex:1;font-weight:600}
+.task.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button,.btn{cursor:pointer;border:0;border-radius:99px;padding:12px 24px;font-size:1.05rem;font-weight:600;color:#fff;background:var(--rose);transition:transform .12s,background .12s;text-decoration:none;display:inline-block;font-family:"Playfair Display",Georgia,serif}
+button:hover,.btn:hover{background:#c92f58}
+button:active{transform:scale(.96)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.big{font-size:1.2rem;padding:15px 30px;background:linear-gradient(135deg,var(--rose2),var(--rose))}
+.alt{background:transparent;color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.alt:hover{background:rgba(226,62,105,.1)}
+.count{margin-left:auto;color:var(--gold);font-style:italic}
+.cards{display:grid;gap:12px;margin-top:8px}
+.cards a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.cards a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cards b{font:italic 700 1.25rem "Playfair Display",Georgia,serif;color:var(--rose);display:block}
+.hint{margin:0 0 16px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{aspect-ratio:1;font-size:clamp(1.8rem,9vw,2.8rem);padding:0;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff}
+.tile::after{content:"M";font-size:1.5rem;font-style:italic;opacity:.85}
+.tile.up,.tile.done{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit}
+.tile.up::after,.tile.done::after{content:none}
+.tile.done{box-shadow:inset 0 0 0 2px var(--gold);cursor:default}
+.tile span{display:none}
+.tile.up span,.tile.done span{display:block}
+.status{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:52px}
+.win{font:italic 700 1.2rem "Playfair Display",Georgia,serif;color:var(--rose)}
+.letter{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;font-size:1.15rem;line-height:1.7;box-shadow:0 10px 30px rgba(226,62,105,.15)}
+.letter p{margin:0 0 14px}
+.sign{font-style:italic;font-weight:700;color:var(--rose);font-size:1.4rem}
+footer{margin-top:44px;text-align:center;font:italic 600 1.2rem "Playfair Display",Georgia,serif;color:var(--rose)}
+.float{position:fixed;pointer-events:none;font:italic 700 1rem "Playfair Display",Georgia,serif;color:var(--rose);animation:up 1.8s ease-out forwards;z-index:5}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-220px);opacity:0}}
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+@media (max-width:480px){body{font-size:16px}main{padding:12px 16px 48px}.strip{margin:0 -16px 12px}.stage{padding:20px 18px;min-height:220px}.row button{flex:1 1 100%;text-align:center}.count{margin-left:0}.letter{padding:22px 18px;font-size:1.08rem}.board{gap:8px}.cards a{padding:14px 16px}}
+@media (prefers-reduced-motion:reduce){.strip span{animation:none;padding-left:0}.task.pop,.float{animation:none}.float{display:none}button,.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+  <div class="strip" aria-hidden="true"><span>Mossy ♥ you &nbsp; Mossy ♥ you &nbsp; Mossy ♥ you &nbsp; Mossy ♥ you &nbsp; Mossy ♥ you &nbsp; Mossy ♥ you &nbsp; Mossy ♥ you &nbsp;</span></div>
+  <nav aria-label="Pages">
+    <a href="#home">Home</a><a href="#tap">Heart button</a><a href="#play">Memory game</a><a href="#reasons">Reasons</a><a href="#letter">Love letter</a>
+  </nav>
+
+  <section class="page" id="p-home">
+    <h1>Bored, my love? I’ve got you.</h1>
+    <p class="sub">I built this whole place for you, because I can’t stand the thought of you being bored. Pick a page.</p>
+    <div class="cards">
+      <a href="#tap"><b>Heart button</b>I’ll tell you something sweet to do, right now.</a>
+      <a href="#play"><b>Memory game</b>Find all my hearts.</a>
+      <a href="#reasons"><b>Reasons I love you</b>Tap and keep tapping.</a>
+      <a href="#letter"><b>A letter from me</b>Read it slowly.</a>
+    </div>
+  </section>
+
+  <section class="page" id="p-tap">
+    <h2>The heart button</h2>
+    <p class="hint">Each tap is a little gift from me.</p>
+    <div class="stage" aria-live="polite">
+      <span class="kind" id="kind">A note from me</span>
+      <p class="task" id="task">I made this just for you. Tap the heart and I’ll tell you what to do next.</p>
+      <div class="row">
+        <button class="big" id="go">Tap for Mossy ♥</button>
+        <button class="alt" id="done" hidden>Done, Mossy!</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p-play">
+    <h2>Find my hearts</h2>
+    <p class="hint">Match all 8 pairs. I believe you can do it in under 16 moves.</p>
+    <div class="board" id="board"></div>
+    <div class="status">
+      <span id="moves">Moves: 0</span>
+      <span class="win" id="win"></span>
+      <button class="alt" id="reset">New game</button>
+    </div>
+  </section>
+
+  <section class="page" id="p-reasons">
+    <h2>Reasons I love you</h2>
+    <p class="hint">There are too many to count, but I’ll try.</p>
+    <div class="stage" aria-live="polite">
+      <span class="kind" id="rnum">Reason</span>
+      <p class="task" id="rtext">Tap the button and I’ll tell you why.</p>
+      <div class="row"><button class="big" id="rnext">Tell me why</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-letter">
+    <h2>A letter from me</h2>
+    <div class="letter">
+      <p>My love,</p>
+      <p>I heard you were bored, so I built you a little world. It’s not much, but every corner of it has you in mind.</p>
+      <p>You make ordinary days feel softer. When you laugh, I forget whatever was heavy. When you’re quiet, I just want to sit next to you and say nothing at all.</p>
+      <p>I can’t always be next to you, so let this page be a hug while I’m away. Come back to it whenever you want. I’ll always be here.</p>
+      <p>Thank you for being mine.</p>
+      <p class="sign">Always yours, Mossy ♥</p>
+    </div>
+  </section>
+
+  <footer>Mossy ♥ you</footer>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var PAGES=["home","tap","play","reasons","letter"];
+function route(){
+  var h=(location.hash||"#home").slice(1);
+  if(PAGES.indexOf(h)<0)h="home";
+  PAGES.forEach(function(p){$("p-"+p).classList.toggle("on",p===h)});
+  Array.prototype.forEach.call(document.querySelectorAll("nav a"),function(a){
+    if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+
+var TASKS=[["Sweet dare", "Send me a voice note with three things you love about me. I’ll be smiling for hours."], ["Sweet dare", "Take a selfie with your best smile and send it to me. I collect the good ones."], ["Sweet dare", "Write “Mossy + you” in a heart on paper and send me a photo."], ["Sweet dare", "Blow me a kiss, as dramatically as you can. I’m watching in my imagination."], ["Sweet dare", "Play the song that reminds you most of me and dance to it for one full minute."], ["Sweet dare", "Text me the first thing that popped into your head when you woke up today."], ["Say it", "Say this out loud: “Mossy is the best boyfriend in the world.” Say it twice, I insist."], ["Say it", "I think you have the prettiest smile in the world. Go look in the mirror and see what I see."], ["Say it", "I’m proud of you, always. Tell yourself one thing you did well this week."], ["Say it", "If I were there, I’d hug you for a long time. Hug a pillow for 10 seconds and pretend it’s me."], ["Love question", "I want to know: what was the first thing you noticed about me?"], ["Love question", "Where should I take you on our dream date?"], ["Love question", "What’s one small thing I do that makes you feel loved?"], ["Love question", "I’m curious: what song should be ours?"], ["Love question", "What’s one dream you want me to help you chase?"], ["Love question", "If I cooked you dinner, what would you ask for?"], ["Love coupon", "This coupon from me is good for one long, uninterrupted call, whenever you want it."], ["Love coupon", "This coupon from me is good for one favorite snack, delivered with a big smile."], ["Love coupon", "This coupon from me is good for one “you choose the movie” night. I will not complain."], ["Love coupon", "This coupon from me is good for one compliment, anytime, on demand."], ["Dream", "Close your eyes for 30 seconds and picture your perfect day with me. Then tell me about it."], ["Dream", "I imagine a little house with you in it. What’s in the garden?"], ["Dream", "Plan a trip with me. Where are we going first?"], ["Dream", "Write the first line of our love story. Send it to me."]];
+var last=-1,doneCount=0;
+try{doneCount=parseInt(localStorage.getItem("mb-done")||"0",10)||0}catch(e){}
+function showCount(){$("count").textContent=doneCount?("Mossy ♥ "+doneCount):""}
+showCount();
+function burst(x,y){
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(var i=0;i<7;i++){
+    var s=document.createElement("span");s.className="float";
+    s.textContent=i%2?"♥":"Mossy";
+    s.style.left=(x-30+Math.random()*80)+"px";s.style.top=(y-10)+"px";
+    s.style.animationDelay=(i*0.07)+"s";
+    document.body.appendChild(s);
+    setTimeout(function(el){el.remove()}.bind(null,s),2300);
+  }
+}
+$("go").onclick=function(ev){
+  var i;do{i=Math.floor(Math.random()*TASKS.length)}while(i===last);
+  last=i;
+  $("kind").textContent=TASKS[i][0];
+  var t=$("task");t.textContent=TASKS[i][1];
+  t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");
+  $("go").textContent="Another one from Mossy ♥";
+  $("done").hidden=false;
+  burst(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2);
+};
+$("done").onclick=function(ev){
+  doneCount++;
+  try{localStorage.setItem("mb-done",String(doneCount))}catch(e){}
+  showCount();
+  $("kind").textContent="I’m proud of you";
+  $("task").textContent="That’s my girl. I love you. Tap the heart for the next one.";
+  $("done").hidden=true;
+  $("go").textContent="More Mossy ♥";
+  burst(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2);
+};
+
+/* reasons */
+var REASONS=["Because you make my whole day better just by showing up.", "Because your smile is my favorite thing to look at.", "Because you’re kind, even when nobody is watching.", "Because I feel at home when you’re near.", "Because you laugh at my jokes, even the bad ones.", "Because you believe in me when I doubt myself.", "Because you’re strong, and I admire you for it.", "Because every plan is better with you in it.", "Because you’re beautiful inside and out, and I notice both.", "Because you’re the first person I want to tell good news to.", "Because even a quiet moment with you feels like a gift.", "Because you chose me, and I will never take that for granted."];
+var ri=0,order=REASONS.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+$("rnext").onclick=function(ev){
+  var n=order[ri%order.length];ri++;
+  $("rnum").textContent="Reason "+Math.min(ri,REASONS.length)+" of "+REASONS.length+(ri>REASONS.length?" (again)":"");
+  var t=$("rtext");t.textContent=REASONS[n];
+  t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");
+  $("rnext").textContent="One more, Mossy ♥";
+  burst(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2);
+};
+
+/* memory game */
+var EMOJI=["💌","🌹","💍","🧸","🍫","🌙","💋","❤️"];
+var first=null,lock=false,moves=0,matched=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function newGame(){
+  var b=$("board");b.innerHTML="";
+  first=null;lock=false;moves=0;matched=0;
+  $("moves").textContent="Moves: 0";$("win").textContent="";
+  shuffle(EMOJI.concat(EMOJI)).forEach(function(e){
+    var t=document.createElement("button");
+    t.className="tile";t.setAttribute("aria-label","Hidden tile");
+    t.dataset.e=e;t.innerHTML="<span>"+e+"</span>";
+    t.onclick=function(){flip(t)};
+    b.appendChild(t);
+  });
+}
+function flip(t){
+  if(lock||t.classList.contains("up")||t.classList.contains("done"))return;
+  t.classList.add("up");t.setAttribute("aria-label",t.dataset.e);
+  if(!first){first=t;return}
+  moves++;$("moves").textContent="Moves: "+moves;
+  var a=first;first=null;
+  if(a.dataset.e===t.dataset.e){
+    a.className=t.className="tile done";matched++;
+    if(matched===8)$("win").textContent="Done in "+moves+" moves. I’m so proud of you ♥";
+  }else{
+    lock=true;
+    setTimeout(function(){
+      a.classList.remove("up");t.classList.remove("up");
+      a.setAttribute("aria-label","Hidden tile");t.setAttribute("aria-label","Hidden tile");
+      lock=false;
+    },750);
+  }
+}
+$("reset").onclick=newGame;
+newGame();
+
+/* live background */
+(function(){
+  var c=$("bg"),x=c.getContext("2d"),W,H,D,hs=[],sp=[],T=0,raf,col=[226,62,105],gold=[201,138,27],
+      reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function rgb(h){h=(h||"").trim().replace("#","");if(h.length!==6)return null;return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+  function theme(){var s=getComputedStyle(document.documentElement);col=rgb(s.getPropertyValue("--rose"))||col;gold=rgb(s.getPropertyValue("--gold"))||gold}
+  function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:H+40,s:9+Math.random()*26,v:.25+Math.random()*.65,p:Math.random()*6.28,a:.12+Math.random()*.26,w:.6+Math.random()*1.2}}
+  function size(){
+    D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+    var n=Math.round(Math.min(34,Math.max(16,W/22)));
+    hs=[];for(var i=0;i<n;i++)hs.push(mk(true));
+    sp=[];for(var j=0;j<26;j++)sp.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.6,p:Math.random()*6.28});
+    theme();
+  }
+  function heart(px,py,s){
+    x.beginPath();x.moveTo(px,py+s*.3);
+    x.bezierCurveTo(px,py-s*.2,px-s*.6,py-s*.2,px-s*.6,py+s*.15);
+    x.bezierCurveTo(px-s*.6,py+s*.5,px,py+s*.7,px,py+s);
+    x.bezierCurveTo(px,py+s*.7,px+s*.6,py+s*.5,px+s*.6,py+s*.15);
+    x.bezierCurveTo(px+s*.6,py-s*.2,px,py-s*.2,px,py+s*.3);
+    x.closePath();x.fill();
+  }
+  function glow(gx,gy,r,a){
+    var g=x.createRadialGradient(gx,gy,0,gx,gy,r);
+    g.addColorStop(0,"rgba("+col.join(",")+","+a+")");g.addColorStop(1,"rgba("+col.join(",")+",0)");
+    x.fillStyle=g;x.fillRect(gx-r,gy-r,r*2,r*2);
+  }
+  function frame(){
+    T++;if(T%90===0)theme();
+    x.clearRect(0,0,W,H);
+    var R=Math.max(W,H)*.6;
+    glow(W*(.25+.15*Math.sin(T*.004)),H*(.2+.1*Math.cos(T*.005)),R,.18);
+    glow(W*(.8+.1*Math.cos(T*.003)),H*(.85+.08*Math.sin(T*.004)),R,.14);
+    sp.forEach(function(q){
+      var a=.25+.35*Math.sin(T*.03+q.p);
+      x.fillStyle="rgba("+gold.join(",")+","+Math.max(a,0)+")";
+      x.beginPath();x.arc(q.x,q.y,q.r,0,6.28);x.fill();
+    });
+    hs.forEach(function(h,i){
+      if(!reduce){h.y-=h.v;h.x+=Math.sin(T*.02*h.w+h.p)*.35}
+      if(h.y<-50)hs[i]=mk(false);
+      var fade=Math.min(1,Math.max(0,(H-h.y)/120),Math.max(0,(h.y+50)/160));
+      x.fillStyle="rgba("+col.join(",")+","+(h.a*fade)+")";
+      heart(h.x,h.y,h.s);
+    });
+    if(!reduce)raf=requestAnimationFrame(frame);
+  }
+  size();
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)frame()},150)});
+  document.addEventListener("visibilitychange",function(){
+    if(reduce)return;
+    if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(frame);
+  });
+  frame();
+})();
+</script>
+</body>
+</html>
